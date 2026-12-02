@@ -3,12 +3,13 @@
 Date: 2026-12-02. Input: `PE/Race.Main.pe` from `NFS_RIVALS_REPORTS.zip`
 (memory image of Race.Main.xex, base 0x88000000, entry 0x88FB6EA0).
 Pipeline: `.github/workflows/recompile.yml`.
+Recompiler input: `recomp/input/Race.Main.xex` (SHA-1 54f83c8c9133dbb7146d8c717b1e6f20249744e2).
 
 ## Result (local run, same pipeline)
 
 | Item | Value |
 |---|---|
-| Functions emitted | 130,731 |
+| Functions emitted | 130,466 (XEX input; import thunks are named imports, not functions) |
 | `.pdata` functions | 80,478 |
 | Leaf functions (no `.pdata`, bounded by walk) | 49,713 (98 entries inside save/restore helpers dropped) |
 | Multi-entry functions (`region_start`) | 46 |
@@ -16,7 +17,7 @@ Pipeline: `.github/workflows/recompile.yml`.
 | Unrecognized instructions | 0 (upstream XenonRecomp: 9,199 sites, 64 opcodes) |
 | Switch labels outside function | 0 |
 | `__builtin_debugtrap` left | 0 |
-| Remaining errors | 81 branches to import thunks — ELF input only; disappear with the XEX as input |
+| Remaining errors | 0 (6 undecodable words at 0x896282F8-0x89628327: data after the last import thunk, emitted as comments only) |
 | Generated C++ | ~365 MB, 511 files; all files pass `clang++ -fsyntax-only` (x86-64 host) |
 
 ## Verified addresses (`tools/find_xenon_helpers.py`)
