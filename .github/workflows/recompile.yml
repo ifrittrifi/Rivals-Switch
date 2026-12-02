@@ -1,0 +1,94 @@
+name: Recompile Race.Main (XenonRecomp)
+
+# Static recompilation PPC -> C++ of Race.Main. Steps:
+#   PE (from NFS_RIVALS_REPORTS.zip) -> analysis tools -> XenonRecomp config
+#   -> patched XenonRecomp -> generated C++ (artifact) + syntax check of a sample.
+# If recomp/input/Race.Main.xex exists it is used as the recompiler input (import
+# thunks then get their real names); otherwise the PE is wrapped as an ELF.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "tools/**"
+      - "recomp/**"
+      - ".github/workflows/recompile.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  recompile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Extract PE / import list
+        run: |
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path, PurePosixPath
+          want = {"PE/Race.Main.pe", "Imports/Race.Main_imports.json"}
+          out = Path("work"); out.mkdir()
+          with ZipFile("NFS_RIVALS_REPORTS.zip") as z:
+              for i in z.infolist():
+                  if i.filename in want:
+                      (out / PurePosixPath(i.filename).name).write_bytes(z.read(i))
+          print(sorted(p.name for p in out.iterdir()))
+          PY
+
+      - name: Analyse (helpers, imports, jump tables, function bounds)
+        working-directory: work
+        run: |
+          set -e
+          python3 -I ../tools/pe_to_elf.py Race.Main.pe Race.Main.elf
+          python3 -I ../tools/resolve_imports.py Race.Main.pe Race.Main_imports.json imports_named.txt --idc imports_named.idc
+          python3 -I ../tools/find_xenon_helpers.py Race.Main.pe Race.Main_imports.json helpers.toml
+          python3 -I ../tools/find_switch_tables.py Race.Main.pe switch_tables.toml --log switch_rejects.txt --functions functions.toml
+          if [ -f ../recomp/input/Race.Main.xex ]; then
+            cp ../recomp/input/Race.Main.xex .
+            INPUT=Race.Main.xex
+          else
+            INPUT=Race.Main.elf
+          fi
+          python3 -I ../tools/make_recomp_config.py Race.Main.pe Race.Main_imports.json helpers.toml functions.toml Race.Main.toml --input $INPUT --switch switch_tables.toml --out-dir ppc
+          mkdir -p ppc
+
+      - name: Build patched XenonRecomp
+        run: |
+          set -e
+          sudo apt-get update -qq && sudo apt-get install -y -qq ninja-build clang
+          git clone https://github.com/hedge-dev/XenonRecomp xr
+          git -C xr checkout "$(cat recomp/XENONRECOMP_COMMIT)"
+          git -C xr submodule update --init --depth 1
+          python3 recomp/xenonrecomp_patch.py xr
+          cmake -S xr -B xr/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
+          ninja -C xr/build XenonRecomp
+
+      - name: Recompile
+        working-directory: work
+        run: |
+          ../xr/build/XenonRecomp/XenonRecomp Race.Main.toml ../xr/XenonUtils/ppc_context.h > recomp_log.txt 2>&1
+          grep -v "Recompiling functions" recomp_log.txt | sed -E 's/[0-9A-F]{8}/X/g' | sort | uniq -c | sort -rn | head -20
+          echo "functions: $(grep -h -c PPC_FUNC_IMPL ppc/ppc_recomp.*.cpp | awk '{s+=$1} END {print s}')"
+          echo "debugtraps: $(grep -h -c __builtin_debugtrap ppc/ppc_recomp.*.cpp | awk '{s+=$1} END {print s}')"
+
+      - name: Syntax check (sample)
+        working-directory: work/ppc
+        run: |
+          set -e
+          ls ppc_recomp.*.cpp | head -8 | xargs -P4 -I{} clang++ -std=c++20 -fsyntax-only -w -I. -I../../xr/thirdparty/simde {}
+
+      - name: Package
+        working-directory: work
+        run: |
+          tar -czf recomp_output.tar.gz ppc Race.Main.toml switch_tables.toml functions.toml helpers.toml \
+            imports_named.txt imports_named.idc switch_rejects.txt recomp_log.txt
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: race-main-recomp
+          path: work/recomp_output.tar.gz
+          retention-days: 14

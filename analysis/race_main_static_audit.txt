@@ -29,8 +29,14 @@ fieldinf RVA 0x019B5E00  virtual 0x34DB8   raw 0x1860800 + 0x34E00
 .XBLD    RVA 0x01A10000  virtual 0x150     raw 0x1896200 + 0x200
 .reloc   RVA 0x01A10200  virtual 0x1C3AC4  raw 0x1896400 + 0x1C3C00
 
-VALIDATION WARNING
-The .reloc section's declared raw end is 0x1A5A000, but the file ends at 0x1A30000: 0x2A000 bytes are beyond EOF. llvm-objdump rejected this PE as unexpectedly truncated. Do not overwrite the original. Header, strings, and .pdata were readable, but the section layout must be validated/repaired on a separate copy before trusting disassembly.
+VALIDATION WARNING — CORRECTED 2026-12-02
+The earlier note said the PE was truncated (.reloc raw end 0x1A5A000 > file size
+0x1A30000). That reading was wrong: Race.Main.pe is the XEX *memory image*, so
+every section sits at file offset == RVA (code at 0x370000, not at the stale
+PointerToRawData 0x366A00). All sections up to .idata end inside the file.
+.XBLD and .reloc are marked discardable (0x02000000) and are not part of the
+memory image, so nothing is missing. tools/pe_to_elf.py wraps the image as a
+big-endian ELF with correct addresses; llvm-objdump and XenonRecomp load it.
 
 3. FUNCTION-START DISCOVERY FROM .pdata
 .pdata raw size is 0x9D400. Interpreting it as 8-byte big-endian records yields 80,512 records. Of these, 80,478 unique first-word addresses fall inside the PE image range and are already in ascending order.
