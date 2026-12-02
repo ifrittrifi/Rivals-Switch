@@ -43,8 +43,7 @@ big-endian ELF with correct addresses; llvm-objdump and XenonRecomp load it.
 First candidate: 0x88370000
 Last candidate: 0x8977C6F0
 The first word is treated as a candidate function start; the second word is retained as opaque unwind metadata and has not been decoded. This is a strong function-discovery lead, not yet a verified count of executable functions.
-Generated helper: tools/generate_pdata_idc.py
-The helper produces an IDC script and a companion address list from Race.Main.pe.
+(Function bounds are now produced by tools/find_switch_tables.py and the recompile workflow.)
 
 4. VEHICLE AND HANDLING EVIDENCE
 Readable strings in .rdata include:
@@ -98,7 +97,7 @@ Size: 274,151 bytes.
 Readable strings include Need for Speed Rivals, profile/player fields, multiplayer labels, localized driving/pursuit status text, and vehicle model names. This is resource data, not evidence of executable routines.
 
 8. NEXT STEPS
-1. Use tools/generate_pdata_idc.py to generate candidate function declarations from Race.Main.pe.
+1. [done] Function starts from .pdata are used by the recompile pipeline.
 2. Validate the PE section layout on a copy, then load it into a PowerPC big-endian aware disassembler.
 3. Apply the generated .pdata function starts and inspect cross-references to the vehicle/handling strings above.
 4. Trace callers/callees around vehicle update, wheel, engine, collision, damage, and pursuit/race state.

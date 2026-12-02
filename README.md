@@ -28,7 +28,7 @@ Detail angka dan yang belum terverifikasi: [`docs/RECOMP_STATUS.md`](docs/RECOMP
 ## Data game
 
 **ISO:** *Need for Speed - Rivals (USA, Europe) (En,Ja,Fr,De,Es,It,Nl,Pt,Zh,Pl,Ru).iso* (XGD3, 8,7 GB).
-Daftar isi: [`xbox360_directory_listing.txt`](xbox360_directory_listing.txt).
+Daftar isi: [`analysis/iso_file_listing.txt`](analysis/iso_file_listing.txt).
 
 | File | Ukuran | Keterangan |
 |---|---|---|
@@ -93,9 +93,12 @@ semua file lolos `clang++ -fsyntax-only`. Belum di-build untuk ARM64 dan belum d
 
 ```
 .github/workflows/
-  extract-reports.yml   ekstrak NFS_RIVALS_REPORTS.zip + database fungsi .pdata (IDC)
   recompile.yml         analisis → config → XenonRecomp (patched) → C++ (artifact)
-analysis/               audit statis Race.Main
+analysis/
+  race_main_static_audit.txt  audit statis Race.Main
+  iso_file_listing.txt        daftar file ISO
+  xex_header_audit.txt        header XEX (Default, Race.Splash, Race.Main, Engine.BuildInfo)
+  xex_metadata_audit.txt      isi optional header XEX (untuk menelusuri boot)
 docs/RECOMP_STATUS.md   angka hasil rekompilasi dan hal yang belum terverifikasi
 recomp/
   XENONRECOMP_COMMIT    commit XenonRecomp yang dipakai
@@ -107,7 +110,6 @@ tools/
   find_xenon_helpers.py alamat save/restore, setjmp, longjmp (terverifikasi)
   find_switch_tables.py jump table, batas fungsi leaf, fungsi multi-entry
   make_recomp_config.py membuat Race.Main.toml untuk XenonRecomp
-  generate_pdata_idc.py daftar fungsi .pdata untuk IDA
   data/                 tabel ordinal export Xbox 360 (dari Xenia, BSD)
 NFS_RIVALS_REPORTS.zip  PE, import, resource hasil ekstraksi
 ```
