@@ -1,0 +1,149 @@
+
+=================================================================
+Default.xex
+=================================================================
+File size       : 270336
+Module flags    : 0x00000001
+PE data offset  : 0x1000
+Reserved        : 0x0
+Security offset : 0xA0
+Optional count  : 17
+
+OPTIONAL HEADER TABLE
+[00] key=0x000002FF value=0x000002CC
+[01] key=0x000003FF value=0x000002E0
+[02] key=0x00004304 value=0x00000304
+[03] key=0x00010100 value=0x82010470
+[04] key=0x00010201 value=0x82000000
+[05] key=0x000103FF value=0x00000D7C
+[06] key=0x00018002 value=0x00000314
+[07] key=0x000183FF value=0x0000031C
+[08] key=0x000200FF value=0x00000334
+[09] key=0x00020104 value=0x000003B8
+[10] key=0x00020200 value=0x00040000
+[11] key=0x00030000 value=0x00002400
+[12] key=0x00040006 value=0x000003C8
+[13] key=0x00040201 value=0x00080000
+[14] key=0x00040310 value=0x000003E0
+[15] key=0x00040404 value=0x00000420
+[16] key=0x000405FF value=0x00000430
+
+SECURITY INFO RAW DATA
+000000A0: 00 00 02 2C 00 07 00 00 66 25 A5 F3 E5 EF 8A A3
+000000B0: B0 02 40 67 1C 8D 49 0F 7C 6B B8 E2 B7 41 6E 00
+000000C0: D2 8E 23 84 7B 09 7A 5B F7 98 4B 75 7A 59 9A EC
+000000D0: 59 4F BD FC AE BC B4 04 D4 C4 1A F3 A0 08 02 AD
+000000E0: 7C 83 B2 B4 BD 7E 7C A3 2A 46 9B 72 7E FF E0 CE
+000000F0: 10 83 7B 1B 17 3B A9 CD 43 2A 77 F0 4D 04 C5 F3
+00000100: 82 A2 40 EA DF F5 8E D2 10 63 E4 2B 37 0E 8F 82
+00000110: A2 88 19 CF AC 9B DE 1E 90 33 04 02 F1 44 F5 3D
+
+=================================================================
+Race.Main.xex
+=================================================================
+File size       : 10469376
+Module flags    : 0x00000009
+PE data offset  : 0x4000
+Reserved        : 0x0
+Security offset : 0x90
+Optional count  : 15
+
+OPTIONAL HEADER TABLE
+[00] key=0x000002FF value=0x0000295C
+[01] key=0x000003FF value=0x00002970
+[02] key=0x00004304 value=0x00002994
+[03] key=0x00010100 value=0x88FB6EA0
+[04] key=0x00010201 value=0x88000000
+[05] key=0x000103FF value=0x00003458
+[06] key=0x00018002 value=0x000029A4
+[07] key=0x000183FF value=0x000029AC
+[08] key=0x000200FF value=0x000029C0
+[09] key=0x00030000 value=0x00002600
+[10] key=0x00040006 value=0x00002B14
+[11] key=0x00040201 value=0x00080000
+[12] key=0x00040310 value=0x00002B2C
+[13] key=0x00040404 value=0x00002B6C
+[14] key=0x000405FF value=0x00002B7C
+
+SECURITY INFO RAW DATA
+00000090: 00 00 28 CC 01 A3 00 00 D9 60 B7 3B 39 23 1A 3D
+000000A0: ED 7C 8F 59 60 CF 6F AD EF 16 C9 FC BD 7F 56 A1
+000000B0: A4 B5 92 AB 40 92 AB 0F C3 7C 68 CB 1E D0 40 3D
+000000C0: EC B5 A2 F4 50 31 CC 29 79 8F 78 79 8A 24 85 87
+000000D0: B7 C3 AD 23 9D 8E 1C 01 E6 08 37 21 DA 0F 80 A7
+000000E0: A4 A2 9E 85 48 4D 28 C6 63 DA 7F 4F A5 17 F0 D4
+000000F0: 19 BE 4B D5 AB CD 01 32 82 6A 49 39 46 CA EA A2
+00000100: 21 BE 90 D0 84 3F 5D F9 81 75 E8 43 D7 F6 7E 21
+
+=================================================================
+Race.Splash.xex
+=================================================================
+File size       : 5406720
+Module flags    : 0x00000009
+PE data offset  : 0x2000
+Reserved        : 0x0
+Security offset : 0x90
+Optional count  : 15
+
+OPTIONAL HEADER TABLE
+[00] key=0x000002FF value=0x00000E74
+[01] key=0x000003FF value=0x00000E88
+[02] key=0x00004304 value=0x00000EAC
+[03] key=0x00010100 value=0x88626288
+[04] key=0x00010201 value=0x88000000
+[05] key=0x000103FF value=0x00001B58
+[06] key=0x00018002 value=0x00000EBC
+[07] key=0x000183FF value=0x00000EC4
+[08] key=0x000200FF value=0x00000ED8
+[09] key=0x00030000 value=0x00002400
+[10] key=0x00040006 value=0x00000FBC
+[11] key=0x00040201 value=0x00080000
+[12] key=0x00040310 value=0x00000FD4
+[13] key=0x00040404 value=0x00001014
+[14] key=0x000405FF value=0x00001024
+
+SECURITY INFO RAW DATA
+00000090: 00 00 0D E4 00 84 00 00 D1 52 CC 66 99 90 9C 21
+000000A0: 24 B2 28 A6 D2 9D 67 BC A4 D0 B2 65 DF 40 D8 C5
+000000B0: 29 76 E6 B9 5F 27 C3 E6 F8 F0 9E 40 2C E0 55 F9
+000000C0: 77 5C EF AC 3C 05 60 48 3D 51 06 C9 B4 EF EC 43
+000000D0: 7D 6F 4C 25 66 EA B3 F7 27 9F E8 A9 05 FD CB C7
+000000E0: 3C 4A CA 55 A1 4D 84 FD 74 F2 46 B4 23 98 B4 44
+000000F0: 23 DF 66 F1 23 04 BB 33 94 D0 32 38 9D BB 4D 6F
+00000100: EA 6C 33 C6 DC B3 22 7A 2D FE 8E 6B 7F C7 59 3A
+
+=================================================================
+Engine.BuildInfo.xex
+=================================================================
+File size       : 102400
+Module flags    : 0x00000009
+PE data offset  : 0x1000
+Reserved        : 0x0
+Security offset : 0x88
+Optional count  : 14
+
+OPTIONAL HEADER TABLE
+[00] key=0x000003FF value=0x00000254
+[01] key=0x00004304 value=0x00000274
+[02] key=0x00010001 value=0x88000000
+[03] key=0x00010100 value=0x8B0103E0
+[04] key=0x00010201 value=0x8B000000
+[05] key=0x000103FF value=0x00000EAC
+[06] key=0x00018002 value=0x00000284
+[07] key=0x000183FF value=0x0000028C
+[08] key=0x000200FF value=0x000002A8
+[09] key=0x00030000 value=0x00000400
+[10] key=0x00040006 value=0x0000030C
+[11] key=0x00040310 value=0x00000324
+[12] key=0x00040404 value=0x00000364
+[13] key=0x000405FF value=0x00000374
+
+SECURITY INFO RAW DATA
+00000088: 00 00 01 CC 00 03 00 00 71 96 03 CD 89 76 53 64
+00000098: 01 83 D1 ED 58 18 56 CB 25 73 75 2F 84 FA 3B 65
+000000A8: 8F 1C BF 23 AC F5 0D F1 7C B4 E9 74 D5 87 BE 26
+000000B8: 84 58 B4 E3 67 FD F7 2B A1 5C 41 68 68 92 BB EE
+000000C8: 9C 78 05 FB 8C 3C 4A AC C0 05 59 1C 95 33 22 FD
+000000D8: 16 BE 5D 82 31 C6 A6 31 8A CF E6 6C 8F C6 A1 7E
+000000E8: 89 AA 14 8A C5 4D 09 3C C0 F0 C3 AB 6B 09 0A 0F
+000000F8: 77 CD CB E7 73 B9 08 0B 92 D9 EA 05 DA D1 E5 28
