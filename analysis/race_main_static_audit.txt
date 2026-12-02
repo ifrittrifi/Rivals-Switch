@@ -1,0 +1,102 @@
+NEED FOR SPEED: RIVALS — RACE.MAIN STATIC AUDIT
+Date: 2026-12-02
+Repository: ifrittrifi/Rivals-Switch
+
+SCOPE
+Static inspection of the extracted Race.Main.pe, its xex2ool import/IDC outputs, and resource 454109C6. No game code was executed. String names and metadata are evidence for locating systems, not proof that each feature is active in every game mode.
+
+1. PE IDENTITY
+File: PE/Race.Main.pe
+File size: 27,459,584 bytes (0x1A30000)
+Machine: 0x01F2 — Xbox 360 PowerPC
+Optional header: PE32 (0x010B)
+Image base: 0x88000000
+Entry point RVA: 0x00FB6EA0
+Entry point VA: 0x88FB6EA0
+SizeOfImage: 0x01F4D000
+
+2. SECTION MAP
+.rdata   RVA 0x00000400  virtual 0x2C9044  raw 0x400 + 0x2C9200
+.pdata   RVA 0x002C9600  virtual 0x9D2F0   raw 0x2C9600 + 0x9D400
+.text    RVA 0x00370000  virtual 0x12B8328 raw 0x366A00 + 0x12B8400
+ctr      RVA 0x01628400  virtual 0x15441C  raw 0x161EE00 + 0x154600
+.data    RVA 0x01780000  virtual 0x1B8578  raw 0x1773400 + 0x6FC00
+typeinfo RVA 0x01938600  virtual 0x7D79C   raw 0x17E3000 + 0x7D800
+fieldinf RVA 0x019B5E00  virtual 0x34DB8   raw 0x1860800 + 0x34E00
+.XBMOVIE RVA 0x019EAC00 virtual 0xC       raw 0x1895600 + 0x200
+.edata   RVA 0x019F0000  virtual 0x67      raw 0x1895800 + 0x200
+.idata   RVA 0x01A00000  virtual 0x62C     raw 0x1895A00 + 0x800
+.XBLD    RVA 0x01A10000  virtual 0x150     raw 0x1896200 + 0x200
+.reloc   RVA 0x01A10200  virtual 0x1C3AC4  raw 0x1896400 + 0x1C3C00
+
+VALIDATION WARNING
+The .reloc section's declared raw end is 0x1A5A000, but the file ends at 0x1A30000: 0x2A000 bytes are beyond EOF. llvm-objdump rejected this PE as unexpectedly truncated. Do not overwrite the original. Header, strings, and .pdata were readable, but the section layout must be validated/repaired on a separate copy before trusting disassembly.
+
+3. FUNCTION-START DISCOVERY FROM .pdata
+.pdata raw size is 0x9D400. Interpreting it as 8-byte big-endian records yields 80,512 records. Of these, 80,478 unique first-word addresses fall inside the PE image range and are already in ascending order.
+First candidate: 0x88370000
+Last candidate: 0x8977C6F0
+The first word is treated as a candidate function start; the second word is retained as opaque unwind metadata and has not been decoded. This is a strong function-discovery lead, not yet a verified count of executable functions.
+Generated helper: tools/generate_pdata_idc.py
+The helper produces an IDC script and a companion address list from Race.Main.pe.
+
+4. VEHICLE AND HANDLING EVIDENCE
+Readable strings in .rdata include:
+- ClientVehiclePhysicsComponent
+- ClientVehicleEntity
+- ClientChassisComponent
+- ClientWheelComponent
+- ClientEngineComponent
+- ClientVehicleHealthComponent
+- ClientTrackWheelComponent
+- ClientControllablePhysicsComponent
+- ClientVehicleSpawnEntity
+- ServerGamePhysicsComponent
+- ServerPhysicsEntity
+- DoAllWheelsHaveTraction
+- IsRaceCarPhysical
+- DriftAngleDegrees
+- Handbrake
+- DriftScale
+- NitrousAmount
+- RoadSpeedMPH
+- SteeringType
+- CurrentSpeed
+- YawSpeed
+- CollisionEnabled
+- CollisionBufferSpring
+- CollisionBufferDamper
+- YawDriftSpring
+- DriftYawSpring
+- CINEBOT_CONDITION_INPUT_RPM
+- CINEBOT_CONDITION_INPUT_BRAKE
+- CINEBOT_CONDITION_INPUT_HAND_BRAKE
+- CINEBOT_CONDITION_INPUT_CAR_SLIP
+- CINEBOT_REACTION_INPUT_CAR_COLLISION
+- CINEBOT_REACTION_INPUT_WORLD_COLLISION
+
+Interpretation:
+Race.Main contains metadata/reflection strings for a substantial vehicle and physics component model. It includes wheel/chassis/engine/vehicle health components, driving inputs, drift/slip, nitrous, speed, and collision parameters. This makes vehicle physics and handling a high-priority reverse-engineering target. The strings alone do not reveal the exact algorithms or tuning values.
+
+5. RACE / GAMEPLAY / WORLD EVIDENCE
+The binary also contains identifiers such as GameMain, RaceClient, ClientPlayerEnterExitVehicleMessage, ClientVehicleCriticalDamageMessage, NetworkSpawnVehicleCustomizationMessage, ServerVehicleStateTriggerEntity, and ServerDamageAreaTriggerEntity. These suggest gameplay, network, damage, and vehicle-state code paths worth following in cross-references.
+
+6. IMPORTS
+xex2ool reports:
+- xam.xex: 154 import records
+- xboxkrnl.exe: 204 import records
+The generated text lists IAT/thunk addresses and numeric indices; it does not resolve those indices into API names. Do not treat the index numbers as API names without the matching ordinal database and library version.
+
+7. RESOURCE 454109C6
+Size: 274,151 bytes.
+Readable strings include Need for Speed Rivals, profile/player fields, multiplayer labels, localized driving/pursuit status text, and vehicle model names. This is resource data, not evidence of executable routines.
+
+8. NEXT STEPS
+1. Use tools/generate_pdata_idc.py to generate candidate function declarations from Race.Main.pe.
+2. Validate the PE section layout on a copy, then load it into a PowerPC big-endian aware disassembler.
+3. Apply the generated .pdata function starts and inspect cross-references to the vehicle/handling strings above.
+4. Trace callers/callees around vehicle update, wheel, engine, collision, damage, and pursuit/race state.
+5. Compare Default.xex and Race.Splash.xex before assigning all game behavior to Race.Main.
+
+IMPORTANT
+This is static evidence only. It does not establish that Race.Main.pe can run on Nintendo Switch, and it does not yet establish a direct PPC-to-ARM64 recompilation path.
