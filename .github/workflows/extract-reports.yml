@@ -6,6 +6,7 @@ on:
     paths:
       - "NFS_RIVALS_REPORTS.zip"
       - ".github/workflows/extract-reports.yml"
+      - "tools/generate_pdata_idc.py"
 
 permissions:
   contents: read
@@ -81,7 +82,13 @@ jobs:
           print("\n".join(manifest))
           PY
 
-      - name: Upload extracted reports
+      - name: Generate Race.Main function-start database
+        run: |
+          python3 tools/generate_pdata_idc.py \
+            extracted-reports/PE/Race.Main.pe \
+            extracted-reports/IDC/Race.Main_pdata_functions.idc
+
+      - name: Upload extracted reports and analysis
         uses: actions/upload-artifact@v4
         with:
           name: nfs-rivals-extracted-reports
