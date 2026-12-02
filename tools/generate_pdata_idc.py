@@ -28,7 +28,7 @@ def main():
     if data[:2] != b"MZ":
         raise SystemExit("Input is not an MZ/PE file")
     peoff = u32(data, 0x3C)
-    if data[peoff:peoff+4] != b"PE\\0\\0":
+    if data[peoff:peoff+4] != b"PE\0\0":
         raise SystemExit("PE signature not found")
     nsec = u16(data, peoff+6)
     opt_size = u16(data, peoff+20)
@@ -39,7 +39,7 @@ def main():
     pdata = None
     for i in range(nsec):
         off = sh+i*40
-        name = data[off:off+8].split(b"\\0")[0]
+        name = data[off:off+8].split(b"\0")[0]
         if name == b".pdata":
             virtual_size, rva, raw_size, raw_ptr = struct.unpack_from("<IIII", data, off+8)
             pdata = (rva, raw_size, raw_ptr)
@@ -68,10 +68,10 @@ def main():
     ]
     lines.extend(f"  MakeFunction(0x{a:08X}, BADADDR);" for a in starts)
     lines.append("}")
-    args.output.write_text("\\n".join(lines)+"\\n", encoding="utf-8")
+    args.output.write_text("\n".join(lines)+"\n", encoding="utf-8")
     list_path = args.output.with_suffix(".txt")
     list_path.write_text(
-        "\\n".join(f"0x{a:08X}  unwind=0x{b:08X}" for a, b in records)+"\\n",
+        "\n".join(f"0x{a:08X}  unwind=0x{b:08X}" for a, b in records)+"\n",
         encoding="utf-8",
     )
     print(f".pdata RVA=0x{rva:X}, raw size=0x{raw_size:X}, available=0x{available:X}")
